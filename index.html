@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remedial ASAS Matematika Kelas 7</title>
+    <!-- MathJax untuk merender rumus matematika -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-hover: #1e3a8a;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none; /* Mencegah blok/copy teks */
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .badge-warning {
+            background: var(--danger);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .rules-box {
+            background: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 1rem;
+            margin: 1.2rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .rules-box ul {
+            margin: 0.5rem 0 0 1.2rem;
+            padding: 0;
+        }
+
+        .question-item {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.65rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .option-label:hover {
+            background: #f8fafc;
+            border-color: var(--primary);
+        }
+
+        .option-label input[type="radio"] {
+            transform: scale(1.2);
+            accent-color: var(--primary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Modal Peringatan Pelanggaran */
+        #cheat-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 450px;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 6px solid var(--danger);
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 2rem;
+            background: #f0fdf4;
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .score-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--success);
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<header>
+    <h1>Remedial ASAS Matematika Kelas 7</h1>
+    <div id="exam-status" class="status-bar hidden">
+        <span id="timer">Waktu: 45:00</span>
+        <span class="badge-warning">Pelanggaran: <span id="violation-count">0</span>/3</span>
+    </div>
+</header>
+
+<div class="container">
+    <!-- HALAMAN AWAL / IDENTITAS -->
+    <div id="start-screen" class="card">
+        <h2>Identitas Peserta Ujian</h2>
+        <p>Silakan lengkapi data diri Anda sebelum memulai pengerjaan soal remedial.</p>
+        
+        <div class="form-group">
+            <label for="student-name">Nama Lengkap Siswa</label>
+            <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" required>
+        </div>
+        <div class="form-group">
+            <label for="student-class">Kelas</label>
+            <select id="student-class">
+                <option value="7A">Kelas 7A</option>
+                <option value="7B">Kelas 7B</option>
+                <option value="7C">Kelas 7C</option>
+                <option value="7D">Kelas 7D</option>
+                <option value="7E">Kelas 7E</option>
+                <option value="7F">Kelas 7F</option>
+            </select>
+        </div>
+
+        <div class="rules-box">
+            <strong>Tata Tertib & Sistem Pengawasan Ujian:</strong>
+            <ul>
+                <li>Jumlah soal adalah <strong>20 soal pilihan ganda</strong> yang diacak otomatis dari bank soal.</li>
+                <li>Ujian wajib dijalankan dalam mode <strong>Layar Penuh (Fullscreen)</strong>.</li>
+                <li>Peserta <strong>dilarang</strong> membuka tab baru, berpindah aplikasi, membuka AI/kalkulator, atau keluar dari layar penuh.</li>
+                <li>Setiap perpindahan tab/jendela tercatat sebagai <strong>pelanggaran</strong>. Jika mencapai <strong>3 kali pelanggaran</strong>, ujian otomatis berhenti dan dikumpulkan.</li>
+            </ul>
+        </div>
+
+        <button class="btn" onclick="startExam()">Mulai Ujian (Mode Layar Penuh)</button>
+    </div>
+
+    <!-- HALAMAN SOAL UJIAN -->
+    <div id="exam-screen" class="hidden">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #e2e8f0; padding-bottom:0.8rem; margin-bottom:1.5rem;">
+                <div><strong>Peserta:</strong> <span id="display-name"></span> (<span id="display-class"></span>)</div>
+                <div><strong>Total:</strong> 20 Soal</div>
+            </div>
+            <div id="questions-container"></div>
+            <button class="btn btn-danger" style="width:100%; margin-top:1rem;" onclick="confirmSubmit()">Kumpulkan Jawaban</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN HASIL -->
+    <div id="result-screen" class="card hidden">
+        <h2 style="text-align:center;">Hasil Remedial ASAS Matematika Kelas 7</h2>
+        <div id="auto-submit-notice" class="rules-box hidden" style="text-align:center;">
+            <strong>Ujian Dihentikan Otomatis!</strong> Anda terdeteksi melanggar aturan berpindah tab/aplikasi sebanyak 3 kali.
+        </div>
+        <div class="score-box">
+            <div>Nilai Akhir Anda:</div>
+            <div class="score-number" id="final-score">0</div>
+            <div id="score-detail"></div>
+        </div>
+        <div style="background:#f8fafc; padding:1rem; border-radius:8px; border:1px solid #cbd5e1;">
+            <p style="margin:0.3rem 0;"><strong>Nama:</strong> <span id="res-name"></span></p>
+            <p style="margin:0.3rem 0;"><strong>Kelas:</strong> <span id="res-class"></span></p>
+            <p style="margin:0.3rem 0;"><strong>Catatan Pengawasan:</strong> <span id="res-violations"></span></p>
+        </div>
+        <p style="text-align:center; margin-top:1.5rem; color:#64748b; font-size:0.9rem;">
+            Silakan tangkap layar (screenshot) halaman hasil ini dan kirimkan kepada guru mata pelajaran Matematika.
+        </p>
+    </div>
+</div>
+
+<!-- MODAL PERINGATAN PELANGGARAN -->
+<div id="cheat-modal" class="hidden">
+    <div class="modal-content">
+        <h2 style="color:var(--danger); margin-top:0;">⚠️ PERINGATAN PELANGGARAN!</h2>
+        <p id="violation-msg">Anda terdeteksi meninggalkan halaman ujian atau membuka tab/aplikasi lain!</p>
+        <p style="font-weight:bold; font-size:1.1rem;">Pelanggaran ke-<span id="modal-v-count">1</span> dari maksimal 3</p>
+        <button class="btn" onclick="resumeFullscreen()">Kembali ke Ujian</button>
+    </div>
+</div>
+
+<script>
+// =========================================================================
+// BANK SOAL (TINGKAT KESULITAN: MUDAH - SEDANG)
+// Masing-masing kategori berisi 15 soal -> Diambil acak 5 soal per kategori
+// =========================================================================
+const questionBank = {
+    bulat: [
+        { q: "Pada pagi hari, suhu di puncak suatu gunung adalah $-1^\\circ\\text{C}$, kemudian pada malam hari suhunya turun $6^\\circ\\text{C}$ sehingga suhu pada malam hari adalah ....", opts: ["$-7^\\circ\\text{C}$", "$-5^\\circ\\text{C}$", "$5^\\circ\\text{C}$", "$7^\\circ\\text{C}$"], ans: "$-7^\\circ\\text{C}$" },
+        { q: "Diketahui barisan bilangan $-1, -2, 3, 0$. Susunan barisan bilangan berdasarkan urutan turun adalah ....", opts: ["$3, 0, -1, -2$", "$3, -2, -1, 0$", "$-2, -1, 0, 3$", "$3, -1, -2, 0$"], ans: "$3, 0, -1, -2$" },
+        { q: "Ketinggian daerah A dan daerah B yang diukur terhadap permukaan air laut berturut-turut adalah $450\\text{ m}$ dan $-50\\text{ m}$. Selisih ketinggian antara daerah A dan B adalah ....", opts: ["$500\\text{ m}$", "$400\\text{ m}$", "$-400\\text{ m}$", "$-500\\text{ m}$"], ans: "$500\\text{ m}$" },
+        { q: "Jika suhu suatu cairan berubah dari $-10^\\circ\\text{C}$ menjadi $-3^\\circ\\text{C}$, maka kenaikan suhu cairan tersebut adalah ....", opts: ["$7^\\circ\\text{C}$", "$13^\\circ\\text{C}$", "$-7^\\circ\\text{C}$", "$-13^\\circ\\text{C}$"], ans: "$7^\\circ\\text{C}$" },
+        { q: "Nilai $x$ yang memenuhi persamaan $-10 - (-x) - 3 = -9$ adalah ....", opts: ["$4$", "$6$", "$-4$", "$-6$"], ans: "$4$" },
+        { q: "Hasil dari $8 - 6 - 15 - (-14)$ adalah ....", opts: ["$1$", "$-1$", "$27$", "$-27$"], ans: "$1$" },
+        { q: "Hasil dari $-19 + 6 - (-11)$ adalah ....", opts: ["$-2$", "$-14$", "$-24$", "$-36$"], ans: "$-2$" },
+        { q: "Hasil dari $-5 \\times 11$ adalah ....", opts: ["$-55$", "$55$", "$-45$", "$45$"], ans: "$-55$" },
+        { q: "Hasil dari $-4 \\times (-12)$ adalah ....", opts: ["$48$", "$-48$", "$58$", "$-58$"], ans: "$48$" },
+        { q: "Hasil dari $-3 \\times (-5) \\times 4$ adalah ....", opts: ["$60$", "$-60$", "$32$", "$-32$"], ans: "$60$" },
+        { q: "Nilai $a$ yang memenuhi persamaan $-4 \\times (-a) = -24$ adalah ....", opts: ["$-6$", "$6$", "$-8$", "$8$"], ans: "$-6$" },
+        { q: "Hasil dari $-24 \\div 6 \\div (-4)$ adalah ....", opts: ["$1$", "$-1$", "$0$", "$2$"], ans: "$1$" },
+        { q: "Suhu lemari es penyimpanan minuman $16^\\circ\\text{C}$ dan suhu lemari es penyimpanan daging $25^\\circ\\text{C}$ lebih rendah dari suhu lemari es penyimpanan minuman. Suhu lemari es penyimpanan daging adalah ....", opts: ["$-9^\\circ\\text{C}$", "$9^\\circ\\text{C}$", "$16^\\circ\\text{C}$", "$41^\\circ\\text{C}$"], ans: "$-9^\\circ\\text{C}$" },
+        { q: "Seorang siswa berhasil menjawab benar $28$ soal, salah $8$ soal, serta tidak menjawab $4$ soal. Bila benar nilainya $4$, salah $-3$, dan tidak menjawab $-1$, nilai yang diperoleh siswa tersebut adalah ....", opts: ["$84$", "$88$", "$91$", "$56$"], ans: "$84$" },
+        { q: "Jika $p = -2$ dan $q = -4$, maka nilai dari $p^2 - q$ adalah ....", opts: ["$8$", "$4$", "$0$", "$-8$"], ans: "$8$" }
+    ],
+    pangkatAkar: [
+        { q: "Pernyataan perpangkatan di bawah ini yang **tidak** benar adalah ....", opts: ["$(a^b)^c = a^{b+c}$", "$b^a \\times b^c = b^{a+c}$", "$(a \\times b)^c = a^c \\times b^c$", "$b^a \\div b^c = b^{a-c}$"], ans: "$(a^b)^c = a^{b+c}$" },
+        { q: "Jika $x$ adalah variabel pada himpunan bilangan bulat negatif, maka bentuk di bawah ini yang dapat bernilai negatif adalah ....", opts: ["$x^5$", "$x^2$", "$x^4$", "$x^8$"], ans: "$x^5$" },
+        { q: "Hasil dari $\\sqrt[3]{512}$ adalah ....", opts: ["$8$", "$12$", "$14$", "$16$"], ans: "$8$" },
+        { q: "Hasil dari $\\sqrt{2.500}$ adalah ....", opts: ["$50$", "$100$", "$150$", "$250$"], ans: "$50$" },
+        { q: "Hasil dari $\\sqrt{256} + \\sqrt{13.924}$ adalah ....", opts: ["$134$", "$124$", "$114$", "$104$"], ans: "$134$" },
+        { q: "Hasil dari $\\sqrt[3]{1.000} + \\sqrt[3]{125}$ adalah ....", opts: ["$15$", "$5$", "$10$", "$-5$"], ans: "$15$" },
+        { q: "Hasil dari $\\sqrt{1.225} - \\sqrt{49} \\times \\sqrt{25}$ adalah ....", opts: ["$0$", "$5$", "$10$", "$15$"], ans: "$0$" },
+        { q: "Akar kuadrat dari $29$ dengan pembulatan sampai $2$ desimal adalah ....", opts: ["$5,39$", "$5,38$", "$5,40$", "$6,38$"], ans: "$5,39$" },
+        { q: "Nilai dari $1,25^2$ adalah ....", opts: ["$1,5625$", "$15,625$", "$15,62$", "$2,50$"], ans: "$1,5625$" },
+        { q: "Kuadrat dari $0,012$ adalah ....", opts: ["$\\frac{144}{1.000.000}$", "$\\frac{144}{100.000}$", "$\\frac{144}{10.000}$", "$\\frac{144}{1.000}$"], ans: "$\\frac{144}{1.000.000}$" },
+        { q: "Kuadrat dari $0,22$ adalah ....", opts: ["$0,0484$", "$0,484$", "$0,446$", "$0,044$"], ans: "$0,0484$" },
+        { q: "Hasil dari $\\sqrt{2,4^2 - 1,6^2 + 2,29}$ adalah ....", opts: ["$2,3$", "$4,7$", "$5,7$", "$5,9$"], ans: "$2,3$" },
+        { q: "Nilai dari $8,4^2 - 1,6^2$ adalah ....", opts: ["$68$", "$46$", "$18$", "$88$"], ans: "$68$" },
+        { q: "Jika diketahui $\\sqrt{5,69} = 2,38$ dan $\\sqrt{56,9} = 7,54$, maka nilai $\\sqrt{56.900}$ adalah ....", opts: ["$238$", "$75,4$", "$23,8$", "$754$"], ans: "$238$" },
+        { q: "Jika diketahui $\\sqrt{2,57} = 1,60$ dan $\\sqrt{25,7} = 5,07$, maka nilai $\\sqrt{2.570}$ adalah ....", opts: ["$50,7$", "$16$", "$160$", "$507$"], ans: "$50,7$" }
+    ],
+    pecahan: [
+        { q: "Pecahan berikut ini yang **tidak** senilai dengan $\\frac{3}{4}$ adalah ....", opts: ["$\\frac{14}{16}$", "$\\frac{6}{8}$", "$\\frac{9}{12}$", "$\\frac{18}{24}$"], ans: "$\\frac{14}{16}$" },
+        { q: "Pecahan $\\frac{64}{144}$ dapat disederhanakan menjadi ....", opts: ["$\\frac{4}{9}$", "$\\frac{4}{7}$", "$\\frac{6}{16}$", "$\\frac{7}{12}$"], ans: "$\\frac{4}{9}$" },
+        { q: "Pecahan $\\frac{19}{4}$ dapat diubah menjadi pecahan campuran ....", opts: ["$4\\frac{3}{4}$", "$3\\frac{2}{3}$", "$2\\frac{1}{4}$", "$4\\frac{5}{4}$"], ans: "$4\\frac{3}{4}$" },
+        { q: "Bilangan $\\frac{8}{9}, 1, \\frac{14}{15}$ jika diurutkan dari yang terkecil adalah ....", opts: ["$\\frac{8}{9}, \\frac{14}{15}, 1$", "$1, \\frac{14}{15}, \\frac{8}{9}$", "$\\frac{14}{15}, \\frac{8}{9}, 1$", "$1, \\frac{8}{9}, \\frac{14}{15}$"], ans: "$\\frac{8}{9}, \\frac{14}{15}, 1$" },
+        { q: "Pecahan di antara $\\frac{2}{3}$ dan $\\frac{3}{4}$ adalah ....", opts: ["$\\frac{17}{24}$", "$\\frac{1}{3}$", "$\\frac{8}{9}$", "$\\frac{7}{8}$"], ans: "$\\frac{17}{24}$" },
+        { q: "Pecahan campuran $6\\frac{7}{9}$ dapat diubah dalam pecahan biasa menjadi ....", opts: ["$\\frac{61}{9}$", "$\\frac{67}{9}$", "$\\frac{47}{9}$", "$\\frac{64}{9}$"], ans: "$\\frac{61}{9}$" },
+        { q: "Bentuk desimal dari $\\frac{11}{25}$ adalah ....", opts: ["$0,44$", "$0,044$", "$0,7$", "$7,8$"], ans: "$0,44$" },
+        { q: "Bentuk persen dari bilangan $\\frac{6}{25}$ adalah ....", opts: ["$24\\%$", "$2,4\\%$", "$0,24\\%$", "$42\\%$"], ans: "$24\\%$" },
+        { q: "Bentuk $8\\frac{1}{3}\\%$ bila dinyatakan sebagai pecahan biasa menjadi ....", opts: ["$\\frac{1}{12}$", "$\\frac{1}{25}$", "$\\frac{3}{25}$", "$\\frac{1}{4}$"], ans: "$\\frac{1}{12}$" },
+        { q: "Bentuk $45\\%$ jika diubah menjadi pecahan biasa paling sederhana adalah ....", opts: ["$\\frac{9}{20}$", "$\\frac{3}{20}$", "$\\frac{1}{4}$", "$\\frac{1}{2}$"], ans: "$\\frac{9}{20}$" },
+        { q: "Hasil dari $5\\frac{1}{2} + 4\\frac{1}{3}$ adalah ....", opts: ["$9\\frac{5}{6}$", "$9\\frac{2}{5}$", "$9\\frac{1}{6}$", "$9\\frac{1}{2}$"], ans: "$9\\frac{5}{6}$" },
+        { q: "Hasil dari $7\\frac{2}{3} - 3\\frac{1}{2}$ adalah ....", opts: ["$4\\frac{1}{6}$", "$4\\frac{1}{2}$", "$4\\frac{1}{3}$", "$4$"], ans: "$4\\frac{1}{6}$" },
+        { q: "Selisih dari $7,2$ dan $3,582$ adalah ....", opts: ["$3,618$", "$3,628$", "$3,682$", "$3,728$"], ans: "$3,618$" },
+        { q: "Hasil dari $13,164 + 1,45$ adalah ....", opts: ["$14,614$", "$13,409$", "$14,209$", "$11,714$"], ans: "$14,614$" },
+        { q: "Hasil dari $0,065 \\times 0,037$ adalah ....", opts: ["$0,002405$", "$0,02405$", "$0,02045$", "$0,002045$"], ans: "$0,002405$" }
+    ],
+    bakuKpkFpb: [
+        { q: "Bilangan $750.000$ jika dinyatakan dalam bentuk baku adalah ....", opts: ["$7,5 \\times 10^5$", "$7,5 \\times 10^4$", "$7,5 \\times 10^3$", "$7,5 \\times 10^2$"], ans: "$7,5 \\times 10^5$" },
+        { q: "Bentuk baku dari bilangan $0,006758$ dengan pembulatan sampai $2$ angka tempat desimal adalah ....", opts: ["$6,76 \\times 10^{-3}$", "$6,75 \\times 10^{-3}$", "$0,67 \\times 10^{-2}$", "$0,60 \\times 10^{-2}$"], ans: "$6,76 \\times 10^{-3}$" },
+        { q: "Bentuk baku dari $107.000.000$ adalah ....", opts: ["$1,07 \\times 10^8$", "$107 \\times 10^6$", "$10,7 \\times 10^7$", "$1,070 \\times 10^7$"], ans: "$1,07 \\times 10^8$" },
+        { q: "Jika rumus untuk menyatakan bilangan baku adalah $a \\times 10^n$, maka syarat nilai $a$ adalah ....", opts: ["$1 \\le a < 10$", "$1 < a < 10$", "$a < 10$", "$a \\le 9$"], ans: "$1 \\le a < 10$" },
+        { q: "Bilangan $23.456$ dituliskan dalam bentuk baku dengan pembulatan sampai dua desimal menjadi ....", opts: ["$2,35 \\times 10^4$", "$2,34 \\times 10^4$", "$23,456 \\times 10^3$", "$2,3456 \\times 10^4$"], ans: "$2,35 \\times 10^4$" },
+        { q: "Bentuk baku dari $\\frac{1}{6}$, jika ditulis dengan dua tempat desimal adalah ....", opts: ["$1,67 \\times 10^{-1}$", "$1,60 \\times 10^{-1}$", "$1,67 \\times 10^{-2}$", "$1,76 \\times 10^{-2}$"], ans: "$1,67 \\times 10^{-1}$" },
+        { q: "Jarak suatu benda langit adalah $936.000.000.000.000.000\\text{ m}$. Dalam bentuk baku dapat dinyatakan sebagai ....", opts: ["$9,36 \\times 10^{17}$", "$0,936 \\times 10^{18}$", "$93,6 \\times 10^{16}$", "$936 \\times 10^{15}$"], ans: "$9,36 \\times 10^{17}$" },
+        { q: "Massa $1$ atom oksigen adalah $2,7 \\times 10^{-23}\\text{ g}$. Massa $4 \\times 10^{28}$ atom oksigen adalah ....", opts: ["$1,08 \\times 10^6\\text{ g}$", "$6,75 \\times 10^5\\text{ g}$", "$6,75 \\times 10^4\\text{ g}$", "$7,5 \\times 10^2\\text{ g}$"], ans: "$1,08 \\times 10^6\\text{ g}$" },
+        { q: "Faktor Persekutuan Terbesar (FPB) dari $36$, $72$, dan $90$ adalah ....", opts: ["$18$", "$36$", "$72$", "$360$"], ans: "$18$" },
+        { q: "Kelipatan Persekutuan Terkecil (KPK) dari $9$, $15$, dan $42$ adalah ....", opts: ["$630$", "$315$", "$42$", "$3$"], ans: "$630$" },
+        { q: "Faktor Persekutuan Terbesar (FPB) dari $48$, $72$, dan $96$ adalah ....", opts: ["$24$", "$12$", "$16$", "$48$"], ans: "$24$" },
+        { q: "Kelipatan Persekutuan Terkecil (KPK) dari $12$, $18$, dan $30$ adalah ....", opts: ["$180$", "$90$", "$60$", "$6$"], ans: "$180$" },
+        { q: "Susan mengunjungi perpustakaan setiap $10$ hari sekali, Rina setiap $6$ hari, dan Citra setiap $12$ hari sekali. Jika pada tanggal $20$ September mereka ke perpustakaan bersama-sama, mereka akan berkunjung bersama lagi pada tanggal ....", opts: ["$19$ November", "$18$ November", "$20$ Oktober", "$19$ Oktober"], ans: "$19$ November" },
+        { q: "Terkumpul sumbangan $84$ baju, $56$ celana, dan $140$ kerudung untuk dikemas ke dalam paket dengan isi dan jenis sama banyak. Banyak kerudung tiap bungkusnya adalah ....", opts: ["$5$", "$2$", "$3$", "$28$"], ans: "$5$" },
+        { q: "Lampu A menyala setiap $8$ detik, lampu B setiap $12$ detik, dan lampu C setiap $15$ detik. Jika pada pukul $10.15$ ketiga lampu menyala bersama, ketiga lampu akan menyala bersama lagi pada pukul ....", opts: ["$10.17$", "$10.16$", "$10.18$", "$10.20$"], ans: "$10.17$" }
+    ]
+};
+
+// =========================================================================
+// LOGIKA PENGACAKAN SOAL & PENGAWASAN ANTI-CHEAT
+// =========================================================================
+let selectedQuestions = [];
+let examActive = false;
+let violations = 0;
+const maxViolations = 3;
+let timerInterval;
+let timeLeft = 45 * 60; // 45 menit
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function generateExamQuestions() {
+    const categories = [
+        { key: 'bulat', label: 'Bilangan Bulat dan Operasinya' },
+        { key: 'pangkatAkar', label: 'Pangkat, Akar Kuadrat, dan Akar Pangkat Tiga' },
+        { key: 'pecahan', label: 'Pecahan, Desimal, dan Persen' },
+        { key: 'bakuKpkFpb', label: 'Bentuk Baku (Notasi Ilmiah), KPK, dan FPB' }
+    ];
+
+    let finalQuestions = [];
+    categories.forEach(cat => {
+        // Acak bank soal di kategori ini, lalu ambil 5 soal
+        const picked = shuffleArray(questionBank[cat.key]).slice(0, 5);
+        picked.forEach(item => {
+            finalQuestions.push({
+                category: cat.label,
+                q: item.q,
+                opts: shuffleArray(item.opts), // Acak urutan pilihan A, B, C, D
+                ans: item.ans
+            });
+        });
+    });
+
+    // Acak urutan keseluruhan 20 soal agar tidak berkelompok
+    selectedQuestions = shuffleArray(finalQuestions);
+}
+
+function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    container.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    selectedQuestions.forEach((item, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question-item';
+
+        let optionsHtml = '';
+        item.opts.forEach((opt, optIdx) => {
+            optionsHtml += `
+                <label class="option-label">
+                    <input type="radio" name="q_${idx}" value="${opt.replace(/"/g, '&quot;')}">
+                    <span><strong>${letters[optIdx]}.</strong> ${opt}</span>
+                </label>
+            `;
+        });
+
+        qDiv.innerHTML = `
+            <span class="category-tag">${item.category}</span>
+            <div class="question-text">${idx + 1}. ${item.q}</div>
+            <div class="options">${optionsHtml}</div>
+        `;
+        container.appendChild(qDiv);
+    });
+
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+}
+
+function requestFullscreen() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+        elem.requestFullscreen().catch(() => {});
+    } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+    }
+}
+
+function startExam() {
+    const nameInput = document.getElementById('student-name').value.trim();
+    const classInput = document.getElementById('student-class').value;
+
+    if (!nameInput) {
+        alert('Harap isi Nama Lengkap Anda terlebih dahulu!');
+        return;
+    }
+
+    document.getElementById('display-name').textContent = nameInput;
+    document.getElementById('display-class').textContent = classInput;
+
+    generateExamQuestions();
+    renderQuestions();
+
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('exam-screen').classList.remove('hidden');
+    document.getElementById('exam-status').classList.remove('hidden');
+
+    examActive = true;
+    requestFullscreen();
+    startTimer();
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        if (!examActive) return;
+        timeLeft--;
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        document.getElementById('timer').textContent = 
+            `Waktu: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (timeLeft <= 0) {
+            finishExam(false);
+        }
+    }, 1000);
+}
+
+// =========================================================================
+// DETEKSI PERPINDAHAN TAB / KELUAR FULLSCREEN / SHORTCUT KEYBOARD
+// =========================================================================
+function handleViolation(reason) {
+    if (!examActive) return;
+    violations++;
+    document.getElementById('violation-count').textContent = violations;
+    document.getElementById('modal-v-count').textContent = violations;
+    document.getElementById('violation-msg').textContent = reason;
+
+    if (violations >= maxViolations) {
+        document.getElementById('cheat-modal').classList.add('hidden');
+        finishExam(true);
+    } else {
+        document.getElementById('cheat-modal').classList.remove('hidden');
+    }
+}
+
+function resumeFullscreen() {
+    document.getElementById('cheat-modal').classList.add('hidden');
+    requestFullscreen();
+}
+
+// Deteksi pindah tab atau minimize browser
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && examActive) {
+        handleViolation('Anda terdeteksi berpindah tab atau meminimalkan jendela ujian!');
+    }
+});
+
+// Deteksi kehilangan fokus jendela (misal membuka jendela AI/aplikasi lain di samping)
+window.addEventListener('blur', () => {
+    if (examActive) {
+        handleViolation('Fokus layar hilang! Dilarang membuka aplikasi atau jendela lain saat ujian.');
+    }
+});
+
+// Deteksi keluar dari mode Fullscreen
+document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && examActive) {
+        handleViolation('Anda keluar dari mode Layar Penuh (Fullscreen)!');
+    }
+});
+
+// Blokir tombol pintasan (Ctrl+C, Ctrl+V, Ctrl+U, F12, PrintScreen, Alt)
+document.addEventListener('keydown', (e) => {
+    if (!examActive) return;
+    if (
+        e.key === 'F12' ||
+        e.key === 'PrintScreen' ||
+        (e.ctrlKey && ['c', 'v', 'x', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) ||
+        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) ||
+        e.altKey
+    ) {
+        e.preventDefault();
+        handleViolation('Tombol pintasan keyboard tidak diizinkan selama ujian!');
+    }
+});
+
+function confirmSubmit() {
+    let answered = 0;
+    selectedQuestions.forEach((_, idx) => {
+        if (document.querySelector(`input[name="q_${idx}"]:checked`)) {
+            answered++;
+        }
+    });
+
+    const msg = answered < 20
+        ? `Anda baru menjawab ${answered} dari 20 soal. Yakin ingin mengumpulkan sekarang?`
+        : 'Apakah Anda yakin ingin mengumpulkan semua jawaban?';
+
+    if (confirm(msg)) {
+        finishExam(false);
+    }
+}
+
+function finishExam(forcedByCheat) {
+    examActive = false;
+    clearInterval(timerInterval);
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    let correctCount = 0;
+    selectedQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (selected && selected.value === item.ans) {
+            correctCount++;
+        }
+    });
+
+    const score = Math.round((correctCount / selectedQuestions.length) * 100);
+
+    document.getElementById('exam-screen').classList.add('hidden');
+    document.getElementById('exam-status').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('hidden');
+
+    if (forcedByCheat) {
+        document.getElementById('auto-submit-notice').classList.remove('hidden');
+    }
+
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('score-detail').textContent = `Benar: ${correctCount} dari ${selectedQuestions.length} soal`;
+    document.getElementById('res-name').textContent = document.getElementById('student-name').value;
+    document.getElementById('res-class').textContent = document.getElementById('student-class').value;
+    document.getElementById('res-violations').textContent = `${violations} kali pelanggaran`;
+}
+</script>
+
+</body>
+</html>
